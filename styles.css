@@ -1,0 +1,389 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+  }
+  
+  header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 10%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+  }
+  
+  .navigation {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    position: relative;
+  }
+  
+  .dropdown {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    background-image: linear-gradient(to top, #000000, #00000000);
+    min-width: 300px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+    padding: 10px 20px;
+    list-style-type: none;
+  }
+  
+  .dropdown-content a {
+    color: rgb(255, 255, 255);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+  }
+  
+  .dropdown-content a:hover {
+    background-color: #ffffff00;
+  }
+  
+  .dropdown:hover .dropdown-content {
+    display: block;
+  }
+  
+  .navigation a {
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+    padding: 5px 15px;
+    border-radius: 20px;
+    margin: 0 10px;
+    font-weight: 600;
+  }
+  
+  .navigation a:hover, .navigation a:active {
+    color: #9d7642;
+  }
+  
+  .parallax {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 120vh;
+  }
+  
+  #myBackground {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    object-fit: cover;
+    pointer-events: none;
+  }
+  
+  #intro {
+    position: absolute;
+    top: 20%;
+    left: 0;
+    transform: translateY(-50%);
+    font-size: 1.5em;
+    font-weight: lighter;
+    color: #c19459;
+    opacity: 100;
+    text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.5);
+    padding-left: 55px;
+    z-index: 3;
+  }
+  
+  #text {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    font-size: 7em;
+    font-weight: normal;
+    transition: none;
+    font-family: 'Aktura', serif;
+    opacity: 100;
+    z-index: 2;
+    padding-bottom: 10%;
+    color: #c19459;
+    text-shadow: 3px 3px 4px rgba(0, 0, 0, 0.5);
+    text-align: left;
+    padding-left: 50px;
+  }
+ 
+
+  
+  .parallax img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+  }
+  
+  .awan {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    pointer-events: none;
+    z-index: 2; /* tambah ini supaya awan di atas background */
+    transition: transform 0.3s ease-out; /* supaya pergerakan nampak lembut */
+  }
+  
+  #awan-kanan {
+    position: absolute;
+    right: 0;
+    top: 0;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .matahari {
+    margin-left: 5%;
+    margin-bottom: 50%;
+  }
+  
+  
+  
+  .sec2 {
+    height: 100%;
+    padding: 100px;
+    text-align: justify;
+  }
+  
+  .sec2 h2 {
+    margin-bottom: 20px;
+    font-size: 3em;
+    color: aliceblue;
+    text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
+  }
+  
+  .sec2 p {
+    color: rgb(0, 0, 0);
+    padding-bottom: 200px;
+  }
+  
+  .images-container .images {
+    transition: transform 0.5s ease;
+    transform: translateX(0);
+  }
+  
+  .images-container .item h1 {
+    transition: transform 0.5s ease;
+    transform: translateX(0);
+  }
+  
+  .item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    background-color: rgb(0, 0, 0);
+    background-blend-mode: multiply;
+}
+  
+/* --- SECTION UTAMA --- */
+.all-images {
+  position: relative;
+  overflow: hidden;
+  height: 100vh;
+  background-image: url('img/BG2 (2).jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- LAPISAN TRANSLUCENT --- */
+.all-images::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(180, 171, 171, 0.4); /* lapisan translucent gelap */
+  backdrop-filter: blur(1px);
+  z-index: 1;
+}
+
+/* --- KANDUNGAN TEKS & BUTANG --- */
+.content-wrapper {
+  position: relative;
+  z-index: 2; /* pastikan di atas background translucent */
+  text-align: center;
+  color: #fff;
+  padding: 40px;
+  max-width: 800px;
+}
+
+/* --- TAJUK UTAMA --- */
+.text-center h1 {
+  font-family: 'Aktura', serif;
+  font-size: 4em;
+  color: #c19459;
+  margin-bottom: 15px;
+  text-shadow: 3px 3px 8px rgba(0,0,0,0.8);
+}
+
+/* --- SUBTITLE --- */
+.subtitle {
+  font-family: 'Gambarino', serif;
+  font-size: 1.3em;
+  color: #fff3f3;
+  line-height: 1.6;
+  margin-bottom: 40px;
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+}
+
+/* --- BUTANG --- */
+.explore-button {
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  background-color: transparent;
+  padding: 12px 30px;
+  text-decoration: none;
+  font-size: 1.3em;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.explore-button:hover {
+  color: #e6894b;
+  border-color: #e6894b;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  .text-center h1 {
+    font-size: 2.5em;
+  }
+
+  .subtitle {
+    font-size: 1em;
+  }
+
+  .explore-button {
+    font-size: 1.1em;
+    padding: 10px 25px;
+  }
+}
+
+  
+  /* Media Queries */
+  @media (max-width: 1200px) {
+    #text {
+      font-size: 10em;
+    }
+    #intro {
+      font-size: 2em;
+    }
+  }
+  
+  @media (max-width: 1024px) {
+    #text {
+      font-size: 10em;
+    }
+    #intro {
+      font-size: 1.3em;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    #text {
+      font-size: 10em;
+    }
+    #intro {
+      font-size: 2em;
+    }
+    .navigation a {
+      padding: 5px 10px;
+    }
+    .images-container {
+      flex-direction: column;
+    }
+  }
+  
+  @media (max-width: 600px) {
+    #text {
+      font-size: 10em;
+    }
+    #intro {
+      font-size: 2em;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    #text {
+      font-size: 10em;
+    }
+    #intro {
+      font-size: 2em;
+    }
+    .navigation a {
+      padding: 5px 5px;
+    }
+    .images-container {
+      flex-direction: column;
+    }
+  }
+
+  /* Media query for tablets */
+@media screen and (max-width: 768px) {
+    .navigation {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .navigation a {
+        margin: 5px 0;
+    }
+
+    .item img {
+        width: 100%; 
+        height: 100%;
+    }
+
+    .item.with-text  {
+        font-size: 8px;
+    }
+}
+
+/*mobile devices */
+@media screen and (max-width: 480px) {
+    .navigation {
+        padding: 5px 0;
+    }
+
+    .navigation a {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .item img {
+        width: 100%; 
+        height: 100%;
+    }
+
+    .item.with-text  {
+        font-size: 8px;
+    }
+}
+
